@@ -12,3 +12,4 @@ hardhat.config.js
 hardhat.config.d.ts
 vite.config.js
 vite.config.d.ts
+.vercel

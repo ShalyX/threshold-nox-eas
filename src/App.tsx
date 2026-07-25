@@ -81,51 +81,58 @@ function Shell({ children, connected, onConnect }: {
 function Landing() {
   return (
     <Shell>
-      <main className="landing">
-        <section className="hero">
-          <div className="hero-copy">
-            <p className="eyebrow">Nox × Ethereum Attestation Service</p>
-            <h1>Prove the threshold.<br /><span>Keep the record private.</span></h1>
-            <p className="lede">
-              Encrypted eligibility credentials for DeFi and RWA access. Public protocols receive one narrow decision, never the underlying attributes.
-            </p>
-            <div className="hero-actions">
-              <a className="primary" href="/app">Open the app</a>
-              <a className="secondary" href="https://github.com/ethereum-attestation-service/eas-sdk/issues/33" target="_blank" rel="noreferrer">See the documented gap</a>
-            </div>
+      <main className="landing-canvas">
+        <section className="manifesto">
+          <div className="manifesto-meta">
+            <span>Confidential eligibility</span>
+            <span>Live on Ethereum Sepolia</span>
           </div>
-          <div className="threshold-visual" aria-label="Private credential becomes a narrow eligibility result">
-            <div className="visual-head">
-              <span>What crosses the chain</span>
-              <span className="live-dot">Sepolia</span>
+          <h1>
+            <span>The chain</span>
+            <span>only gets</span>
+            <em>the answer.</em>
+          </h1>
+          <div className="manifesto-foot">
+            <p>
+              Threshold lets protocols ask whether a wallet qualifies without receiving the record that proves it.
+            </p>
+            <div className="manifesto-actions">
+              <a className="cross-link" href="/app"><span>Cross the threshold</span><b aria-hidden="true">↗</b></a>
+              <a className="proof-link" href="https://sepolia.easscan.org/attestation/view/0xf371ba0ef4008602fd5baa9603ca80333a747f2f4fb478ac09f31e5805bfbe99" target="_blank" rel="noreferrer">Inspect the live attestation</a>
             </div>
-            <div className="record locked-record">
-              <div>
-                <span className="record-label">Credential attributes</span>
-                <strong>Jurisdiction · risk · status</strong>
-              </div>
-              <span className="lock">Encrypted</span>
-            </div>
-            <div className="rail" aria-hidden="true"><span /></div>
-            <div className="record handle-record">
-              <div>
-                <span className="record-label">EAS attestation</span>
-                <strong>Issuer + Nox handles</strong>
-              </div>
-              <code>0x••••7f2a</code>
-            </div>
-            <div className="rail active" aria-hidden="true"><span /></div>
-            <div className="decision-row">
-              <span>Policy result</span>
-              <strong>Eligible</strong>
-            </div>
-            <p className="visual-note">Illustrative flow. The app reports live transaction and handle evidence after execution.</p>
           </div>
         </section>
-        <section className="proof-strip" aria-label="Product boundaries">
-          <div><span>Private</span><strong>Raw attributes</strong></div>
-          <div><span>Public</span><strong>EAS UID + predicate result</strong></div>
-          <div><span>Unmodified</span><strong>EAS and downstream protocol</strong></div>
+
+        <section className="aperture-story" aria-label="Three encrypted attributes become one public eligibility decision">
+          <div className="private-field">
+            <span className="field-caption">Kept inside Nox</span>
+            <div className="attribute-cloud" aria-hidden="true">
+              <span>JURISDICTION</span>
+              <span>RISK 78</span>
+              <span>ACCREDITED</span>
+            </div>
+          </div>
+          <div className="aperture-neck" aria-hidden="true">
+            <i /><i /><i />
+            <span>Threshold</span>
+          </div>
+          <div className="public-field">
+            <span className="field-caption">Released to the protocol</span>
+            <strong>Eligible</strong>
+            <small>One boolean · publicly decryptable</small>
+          </div>
+        </section>
+
+        <section className="proof-ledger">
+          <div className="ledger-title">
+            <span>Executed, not illustrated</span>
+            <h2>A real private record crossed this boundary.</h2>
+          </div>
+          <div className="ledger-facts">
+            <a href="https://sepolia.etherscan.io/tx/0x8992d0edfa116ac854a44b423a352abbcf0c211949193cb49616a02969cf71ac" target="_blank" rel="noreferrer"><span>Encrypted credential</span><strong>0x8992…71ac</strong></a>
+            <a href="https://sepolia.easscan.org/attestation/view/0xf371ba0ef4008602fd5baa9603ca80333a747f2f4fb478ac09f31e5805bfbe99" target="_blank" rel="noreferrer"><span>EAS attestation</span><strong>0xf371…be99</strong></a>
+            <a href="https://sepolia.etherscan.io/tx/0x4b6130ed7d10e224a49b4b8ecae4add622f5c7ffae24943b720e8368ea8f5c46" target="_blank" rel="noreferrer"><span>Private evaluation</span><strong>Eligible ↗</strong></a>
+          </div>
         </section>
       </main>
     </Shell>
@@ -257,93 +264,91 @@ function ProductApp() {
 
   return (
     <Shell connected={clients?.account} onConnect={connect}>
-      <main className="app-shell">
-        <header className="app-header">
-          <div>
-            <p className="eyebrow">Confidential eligibility desk</p>
-            <h1>One decision. Nothing else.</h1>
-            <p>Issue encrypted EAS credentials or test a verifier policy on Ethereum Sepolia.</p>
-          </div>
-          <div className="health">
-            <span><i className={ready ? "ok" : "warn"} />Contract {ready ? "configured" : "not deployed"}</span>
-            <span><i className="ok" />Nox Sepolia</span>
+      <main className="instrument-page">
+        <header className="instrument-intro">
+          <div className="intro-index"><span>Threshold / 01</span><span>Ethereum Sepolia</span></div>
+          <h1>Ask the record<br /><em>one thing.</em></h1>
+          <div className="intro-copy">
+            <p>Issue an encrypted credential, or ask whether one clears a policy. The attributes stay behind the aperture.</p>
+            <a href="https://sepolia.etherscan.io/address/0xe7896e613ae64b88ac93d66d7deadc20f342ce8d" target="_blank" rel="noreferrer">Live contract · {short(contractAddress)}</a>
           </div>
         </header>
 
-        {!ready && (
-          <div className="configuration-note" role="status">
-            The local app is verified, but no live contract address is configured. Deploy the contract, then set <code>VITE_THRESHOLD_CONTRACT_ADDRESS</code>.
-          </div>
-        )}
+        {!ready && <div className="configuration-note">No contract address is configured. Set <code>VITE_THRESHOLD_CONTRACT_ADDRESS</code>.</div>}
 
-        <div className="workbench">
-          <section className="form-panel">
-            <div className="segmented" role="tablist" aria-label="Credential action">
-              <button className={mode === "issue" ? "active" : ""} onClick={() => setMode("issue")}>Issue</button>
-              <button className={mode === "verify" ? "active" : ""} onClick={() => setMode("verify")}>Verify</button>
+        <section className={`instrument ${notice.kind} ${decision !== undefined ? "has-decision" : ""}`}>
+          <div className="operation-panel">
+            <div className="mode-words" role="tablist" aria-label="Credential action">
+              <button className={mode === "issue" ? "active" : ""} onClick={() => setMode("issue")}><span>Issue</span><small>Seal a private record</small></button>
+              <button className={mode === "verify" ? "active" : ""} onClick={() => setMode("verify")}><span>Verify</span><small>Ask one policy</small></button>
             </div>
 
-            <form onSubmit={mode === "issue" ? issueCredential : verifyCredential}>
-              <label>
-                Subject wallet
-                <input value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="0x…" spellCheck={false} />
+            <form className="query-form" onSubmit={mode === "issue" ? issueCredential : verifyCredential}>
+              <label className="wide-field">
+                <span>Subject wallet</span>
+                <input value={subject} onChange={(event) => setSubject(event.target.value)} placeholder="0x0000…" spellCheck={false} />
               </label>
-              <div className="field-grid">
+              <div className="query-pair">
                 <label>
-                  Jurisdiction code
+                  <span>Jurisdiction</span>
                   <input type="number" min="0" value={jurisdiction} onChange={(event) => setJurisdiction(event.target.value)} />
                 </label>
                 {mode === "issue" ? (
                   <label>
-                    Risk score
+                    <span>Risk score</span>
                     <input type="number" min="0" max="100" value={riskScore} onChange={(event) => setRiskScore(event.target.value)} />
                   </label>
                 ) : (
                   <label>
-                    Minimum risk score
+                    <span>Minimum score</span>
                     <input type="number" min="0" max="100" value={minimumRisk} onChange={(event) => setMinimumRisk(event.target.value)} />
                   </label>
                 )}
               </div>
               {mode === "issue" && (
-                <label className="check-row">
+                <label className="accredit-switch">
                   <input type="checkbox" checked={accredited} onChange={(event) => setAccredited(event.target.checked)} />
-                  Accredited status confirmed by issuer
+                  <span>Accredited</span>
+                  <small>Confirmed by issuer</small>
                 </label>
               )}
-              <button className="run-button" disabled={!canRun || notice.kind === "working"}>
-                {notice.kind === "working" ? "Working…" : mode === "issue" ? "Encrypt and attest" : "Run private check"}
+              <button className="threshold-trigger" disabled={!canRun || notice.kind === "working"}>
+                <span>{notice.kind === "working" ? "Crossing…" : mode === "issue" ? "Encrypt + attest" : "Ask privately"}</span>
+                <b aria-hidden="true">→</b>
               </button>
-              {!clients && <p className="form-hint">Connect a wallet before running a transaction.</p>}
+              {!clients && <p className="form-hint">Connect a wallet to activate the threshold.</p>}
             </form>
-          </section>
+          </div>
 
-          <section className="evidence-panel" aria-live="polite">
-            <div className="panel-heading">
-              <span>{notice.text ? "Execution evidence" : "Disclosure boundary"}</span>
-              {notice.text && <span className={`state ${notice.kind}`}>{notice.kind}</span>}
+          <aside className="iris-panel" aria-live="polite">
+            <div className="iris-orbit orbit-one" aria-hidden="true" />
+            <div className="iris-orbit orbit-two" aria-hidden="true" />
+            <div className="iris-core">
+              {decision !== undefined ? (
+                <><span>Policy returned</span><strong className={decision ? "pass" : "fail"}>{decisionLabel(decision)}</strong><small>Only this result crossed</small></>
+              ) : notice.text ? (
+                <><span>{notice.kind}</span><strong>{notice.kind === "working" ? "Computing" : notice.kind === "error" ? "Stopped" : "Recorded"}</strong><small>{notice.text}</small></>
+              ) : (
+                <><span>Inside the aperture</span><strong>Private</strong><small>Jurisdiction · risk · accreditation</small></>
+              )}
             </div>
-            {notice.text ? <p className={`notice ${notice.kind}`}>{notice.text}</p> : (
-              <div className="boundary-preview">
-                <div><span className="boundary-label private">Encrypted</span><strong>Jurisdiction · risk · accreditation</strong><p>Nox handles are attested. Attribute values never enter EAS data.</p></div>
-                <div><span className="boundary-label public">Public</span><strong>EAS UID · Nox handles</strong><p>The credential stays discoverable and composable on Sepolia.</p></div>
-                <div><span className="boundary-label reveal">On request</span><strong>One eligibility decision</strong><p>An approved verifier reveals only the policy result.</p></div>
-              </div>
-            )}
-            {(txHash || easUID || decisionHandle || decision !== undefined) && (
-              <dl className="evidence-list">
-                {txHash && <><dt>Sepolia transaction</dt><dd>{explorerLink ? <a href={explorerLink} target="_blank" rel="noreferrer">{short(txHash)}</a> : short(txHash)}</dd></>}
-                {easUID && <><dt>EAS attestation UID</dt><dd><code>{short(easUID)}</code></dd></>}
-                {decisionHandle && <><dt>Nox decision handle</dt><dd><code>{short(decisionHandle)}</code></dd></>}
-                {decision !== undefined && <><dt>Policy result</dt><dd><strong className={decision ? "pass" : "fail"}>{decisionLabel(decision)}</strong></dd></>}
-              </dl>
-            )}
-            <div className="privacy-boundary">
-              <span>Never published</span>
-              <p>Jurisdiction, risk score, and accreditation status remain encrypted Nox values.</p>
-            </div>
+            <div className="iris-caption"><span>Nox encrypted state</span><span>EAS public record</span></div>
+          </aside>
+        </section>
+
+        {(txHash || easUID || decisionHandle || decision !== undefined) && (
+          <section className="evidence-ribbon" aria-label="Execution evidence">
+            <div><span>Execution evidence</span><strong>Authoritative Sepolia readback</strong></div>
+            {txHash && <a href={explorerLink} target="_blank" rel="noreferrer"><span>Transaction</span><strong>{short(txHash)} ↗</strong></a>}
+            {easUID && <div><span>EAS UID</span><strong>{short(easUID)}</strong></div>}
+            {decisionHandle && <div><span>Nox handle</span><strong>{short(decisionHandle)}</strong></div>}
           </section>
-        </div>
+        )}
+
+        <footer className="privacy-statement">
+          <span>What never crosses</span>
+          <p>Jurisdiction, risk score, and accreditation status remain encrypted Nox values. EAS records their handles, not their contents.</p>
+        </footer>
       </main>
     </Shell>
   );
