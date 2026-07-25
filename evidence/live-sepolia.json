@@ -1,0 +1,23 @@
+{
+  "chainId": 11155111,
+  "contract": "0xe7896e613ae64b88ac93d66d7deadc20f342ce8d",
+  "subject": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+  "credential": {
+    "jurisdictionHandle": "0x0000aa36a723011221d6b37d66f0d21ca7e00ee3846d8e48f423b72f9ef27ec7",
+    "riskHandle": "0x0000aa36a72301df09f3a098c3c58dda018f52ced4b0023602d2da3c15b5052b",
+    "accreditedHandle": "0x0000aa36a72301ba8b5c7584ec8c004100c439df8a73e1c4dba8d4eb01a29335",
+    "issueTx": "0x8992d0edfa116ac854a44b423a352abbcf0c211949193cb49616a02969cf71ac",
+    "easUID": "0xf371ba0ef4008602fd5baa9603ca80333a747f2f4fb478ac09f31e5805bfbe99"
+  },
+  "policy": {
+    "expectedJurisdiction": "840",
+    "minimumRisk": "70",
+    "requiresAccreditation": true
+  },
+  "result": {
+    "evaluateTx": "0x4b6130ed7d10e224a49b4b8ecae4add622f5c7ffae24943b720e8368ea8f5c46",
+    "decisionHandle": "0x0000aa36a70001c5259f4fc871bbae1d001cd9042809bcff3f8037b749aec7bd",
+    "eligible": true
+  },
+  "capturedAt": "2026-07-25T23:29:48.832Z"
+}

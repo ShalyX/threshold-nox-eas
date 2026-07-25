@@ -18,7 +18,8 @@ import {
   waitForPublicDecision,
 } from "./lib/credential.mjs";
 
-const configuredAddress = import.meta.env.VITE_THRESHOLD_CONTRACT_ADDRESS ?? "";
+const configuredAddress = import.meta.env.VITE_THRESHOLD_CONTRACT_ADDRESS
+  ?? "0xe7896e613ae64b88ac93d66d7deadc20f342ce8d";
 const contractAddress = isAddress(configuredAddress)
   ? (configuredAddress as Address)
   : undefined;

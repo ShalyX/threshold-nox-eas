@@ -9,9 +9,12 @@ Threshold adds a private eligibility layer to Ethereum Attestation Service. An a
 - Local contract compilation: verified
 - Contract and client tests: 9 passing
 - Production browser build: verified
-- Live Ethereum Sepolia deployment: pending a funded testnet signer
+- Ethereum Sepolia deployment: live and RPC-verified
+- Nox encrypted credential → EAS attestation → confidential predicate → public boolean: live and verified
 
-The interface reports this limitation instead of presenting replayed or mock execution as live.
+Live contract: `0xe7896e613ae64b88ac93d66d7deadc20f342ce8d`
+
+The full evidence packet is in [`CHAIN_VERIFICATION.md`](./CHAIN_VERIFICATION.md) and [`evidence/live-sepolia.json`](./evidence/live-sepolia.json).
 
 ## Why this exists
 
@@ -107,9 +110,9 @@ The deployer is the initial issuer and verifier. It can authorize another verifi
 
 ## Test limits
 
-The local suite verifies the contract surface, Nox primitive composition, client encryption ordering, asynchronous decryption polling, artifact ABI, deployment bytecode, and production browser build.
+The local suite verifies the contract surface, Nox primitive composition, client input ordering, asynchronous decryption polling, artifact ABI, deployment bytecode, and production browser build.
 
-A complete confidential execution cannot be claimed until the contract runs on Nox-enabled Ethereum Sepolia. Docker is not installed in the current environment, so no local Nox node execution was fabricated as a substitute.
+The live Ethereum Sepolia run additionally proves Nox encryption, input-proof acceptance, native EAS attestation creation, encrypted predicate evaluation, and public decryption of the intended boolean. Re-running the live scripts requires a funded testnet signer and RPC URL; neither is committed.
 
 ## License
 

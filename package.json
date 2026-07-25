@@ -9,6 +9,8 @@
     "preview": "vite preview --host 0.0.0.0",
     "compile": "hardhat compile",
     "deploy:sepolia": "npm run compile && node scripts/deploy-sepolia.mjs",
+    "audit:sepolia": "node scripts/audit-sepolia.mjs",
+    "e2e:sepolia": "node scripts/live-sepolia-e2e.mjs",
     "test": "node --test test/*.test.mjs",
     "verify:contract": "node scripts/verify-contract.mjs",
     "check": "npm test && npm run compile && npm run verify:contract && npm run build"
