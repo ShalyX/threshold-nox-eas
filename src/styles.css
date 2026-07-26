@@ -130,6 +130,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .threshold-trigger:disabled { background: #354b4d; color: #8da09e; cursor: not-allowed; }
 .threshold-trigger:disabled b { border-color: #71817e; }
 .form-hint { margin: -22px 0 0; color: rgba(227,235,232,.4); font-size: 11px; }
+.policy-summary { display: grid; gap: 9px; margin-top: -17px; padding-left: 18px; border-left: 2px solid var(--signal); }
+.policy-summary span { color: var(--signal); font-family: "IBM Plex Mono", monospace; font-size: 9px; letter-spacing: .11em; text-transform: uppercase; }
+.policy-summary p { max-width: 590px; margin: 0; color: rgba(227,235,232,.58); font-size: 12px; line-height: 1.6; }
+.recovery-actions { display: flex; align-items: center; gap: 18px; margin-top: -20px; }
+.recovery-button, .discard-button { padding: 0 0 5px; border: 0; border-bottom: 1px solid currentColor; border-radius: 0; background: transparent; font: 12px "IBM Plex Mono", monospace; cursor: pointer; }
+.recovery-button { color: var(--paper); }
+.recovery-button:hover { color: var(--signal); }
+.discard-button { color: rgba(227,235,232,.42); }
+.discard-button:hover { color: var(--hot); }
 
 .iris-panel { position: relative; min-height: 760px; display: grid; place-items: center; overflow: hidden; background: var(--hot); color: var(--ink); isolation: isolate; }
 .iris-orbit { position: absolute; border: 1px solid rgba(16,41,44,.45); border-radius: 50%; }

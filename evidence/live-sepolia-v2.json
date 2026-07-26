@@ -1,0 +1,47 @@
+{
+  "chainId": 11155111,
+  "contract": "0x8b5e290529e440e828ddd6399761c688db118355",
+  "subject": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+  "credential": {
+    "version": "2",
+    "jurisdictionHandle": "0x0000aa36a72301daffe6127ca9290b97f733de6e8100814edfabd8b571da58d3",
+    "riskHandle": "0x0000aa36a72301afa38fc1963e1a51b4c0cb5c2c86b96fc5ed0d354553d5ae17",
+    "accreditedHandle": "0x0000aa36a72301fad619b7d2b2cfb69d8dac5455497616af50ff0b869a5fd6a0",
+    "issueTx": "0xb355e1f3838cf76ce8b7ef521178e08097d50b45894b992932d79add8e59304b",
+    "easUID": "0x5bfad6fa4e6128ab19220ef22058e0acb8d296df8b4af0d952057591200b4716",
+    "canonicalEasVerified": true,
+    "previousEasUID": "0x12594471eb2ac17103cfefd70090cbb30688bd13d68b907cd84ef4b7c6a851f0",
+    "previousEasRevoked": true
+  },
+  "policies": {
+    "public": {
+      "id": "1",
+      "expectedJurisdiction": "840",
+      "minimumRiskScore": "70",
+      "requiresAccreditation": true,
+      "publicResult": true,
+      "consentTx": "0x5d97b165a75360627ee87dccdda702544e766dc2d5970cc943693056e2dc6038",
+      "evaluateTx": "0x35055c898cbaa81393e2956fa952938de8ab109150a807bd0dc40cda0c9c329f",
+      "decisionHandle": "0x0000aa36a7000167b02ed58a130b7f43c3b4b1f8a97f0c8ed0de9acaa82f8058",
+      "eligible": true
+    },
+    "cachedReplay": {
+      "evaluateTx": "0x1c28eb883268340da4173dbc4e62eff913af1f626161df417b473fb78f210155",
+      "sameHandle": true,
+      "cached": true
+    },
+    "verifierOnly": {
+      "id": "2",
+      "expectedJurisdiction": "840",
+      "minimumRiskScore": "70",
+      "requiresAccreditation": true,
+      "publicResult": false,
+      "evaluateTx": "0x6cfa5db310e7861949ea287d8969e851ca94486b229a3f6c636f4d49583cd91d",
+      "decisionHandle": "0x0000aa36a70001bb8872297e1763f5d8e748d207e3f52a57b746969206f7f921",
+      "eligible": true,
+      "aclPublic": false,
+      "verifierInViewers": true
+    }
+  },
+  "capturedAt": "2026-07-26T14:48:00.369Z"
+}

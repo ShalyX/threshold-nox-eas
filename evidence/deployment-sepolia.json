@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "status": "configured-audited",
+  "chainId": 11155111,
+  "contract": "0x8b5e290529e440e828ddd6399761c688db118355",
+  "deployer": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+  "verifier": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+  "eas": "0xC2679fBD37d54388Ce493F1DB75320D236e1815e",
+  "schemaUID": "0xdee570625cda7d35beecabaf2d457309f700ca421fe02ea3531f5a14a2d537f6",
+  "deploymentTx": "0xc6114d524d5b64573cfedb081c8001c629ee3d8271cbd999a0cac353752c4a15",
+  "deploymentBlock": "11355277",
+  "verifierApprovalTx": null,
+  "policies": [
+    {
+      "id": "1",
+      "expectedJurisdiction": "840",
+      "minimumRiskScore": "70",
+      "requiresAccreditation": true,
+      "publicResult": true,
+      "transaction": "0x0d47d620a46ef57d1b204ac2249f605ad4d7dc83c707af3ce9e02b8d6f52da87",
+      "verifier": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+      "verifierTransaction": "0xaf5b5c93c67f0576fefa067d7b87a7b26e720b28e976638729fcd968b54b837f"
+    },
+    {
+      "id": "2",
+      "expectedJurisdiction": "840",
+      "minimumRiskScore": "70",
+      "requiresAccreditation": true,
+      "publicResult": false,
+      "transaction": "0x290384f33c1dbe40cab9e050c9bd2834c2363e0cb1c02556d47decbcabafa63b",
+      "verifier": "0x709F18F797347FbB8D53Fb60567892751dd14B11",
+      "verifierTransaction": "0xbcb8847539a0ccbf3f301e383815ceb85566b421e02195af0efded341d25fe27"
+    }
+  ],
+  "createdAt": "2026-07-26T14:42:25.092Z",
+  "updatedAt": "2026-07-26T16:28:09.660Z",
+  "auditedAt": "2026-07-26T16:28:09.660Z"
+}
